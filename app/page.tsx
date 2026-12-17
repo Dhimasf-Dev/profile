@@ -483,9 +483,118 @@ function DinoRunner() {
   );
 }
 
+interface MiniProject {
+  id: string;
+  badge: string;
+  title: string;
+  summary: string;
+  image: string;
+  demoUrl: string;
+  highlights: string[];
+  tags: string[];
+  repoUrl: string;
+  architecture: string;
+  stackBreakdown: { label: string; value: string }[];
+  features: string[];
+}
+
+const MINI_PROJECTS: MiniProject[] = [
+  {
+    id: "document-intelligence-ai",
+    badge: "AI · RAG WORKSPACE",
+    title: "Papertrail — Document Intelligence",
+    summary:
+      "Private AI document workspace with Supabase Auth, PDF/CSV ingestion, pgvector indexing, streamed single-doc RAG chat with page citations, and multi-format conversion.",
+    image: "./images/mini-doc-ai.svg",
+    demoUrl: "https://web-blue-pi-ez3i9cvfam.vercel.app",
+    highlights: [
+      "Monorepo: Vue 3 + Vite web client & NestJS API",
+      "Streamed RAG chat with page-level citations",
+      "Multi-format converter (PDF, TXT, MD, CSV)",
+    ],
+    tags: ["Vue 3", "NestJS", "pgvector", "Supabase"],
+    repoUrl: "https://github.com/Dhimasf-Dev/document-intelligence-ai",
+    architecture:
+      "Split monorepo (@adi/web + @adi/api) where Vite proxies /api to NestJS. Files are stored in an owner-scoped private Supabase Storage bucket, parsed into chunks, and queried via pgvector match_document_chunks RPC with optional Redis/BullMQ background processing.",
+    stackBreakdown: [
+      { label: "Frontend", value: "Vue 3, TypeScript, Vite, Pinia, TanStack Vue Query, PDF.js 6" },
+      { label: "Backend API", value: "NestJS, pdfjs-dist, xlsx, mammoth, pdfkit, optional Redis + BullMQ" },
+      { label: "Database & Storage", value: "Supabase Auth, Postgres + pgvector, Private Storage bucket" },
+      { label: "AI Provider", value: "SerpApi Google Gemini / OpenAI-compatible API (server-side)" },
+    ],
+    features: [
+      "In-browser PDF & CSV/sheet reader with page navigation",
+      "Streamed single-document RAG Q&A with clickable page citations",
+      "Structured document summaries and persistent conversation history",
+      "On-demand Document Converter across PDF, TXT, Markdown, and CSV",
+    ],
+  },
+  {
+    id: "travel-planner-ai",
+    badge: "AI · 3D MAP",
+    title: "Travel Planner AI",
+    summary:
+      "AI-assisted trip planning workspace featuring a 3-step itinerary builder, diff-preview AI assistant, 3D MapLibre explore view, multi-currency budgeting, and live trip sharing.",
+    image: "./images/mini-travel-ai.jpg",
+    demoUrl: "https://travel-planner-ai-virid.vercel.app",
+    highlights: [
+      "3D/2D MapLibre GL JS map with OpenFreeMap buildings",
+      "AI Change Preview before applying itinerary edits",
+      "10-currency budget tracker & live flight search",
+    ],
+    tags: ["Next.js 15", "MapLibre 3D", "Supabase", "TanStack Query"],
+    repoUrl: "https://github.com/Dhimasf-Dev/travel-planner-ai",
+    architecture:
+      "Next.js 15 App Router application backed by Supabase (Auth, Postgres, Realtime) and TanStack Query. Integrates MapLibre GL JS for 3D destination exploration and SerpApi for Gemini-powered itinerary diffs and live Google Flights lookup.",
+    stackBreakdown: [
+      { label: "Framework", value: "Next.js 15 (App Router), React 19, TypeScript" },
+      { label: "State & Realtime", value: "TanStack Query, Supabase Auth, Postgres & Realtime" },
+      { label: "3D Mapping", value: "MapLibre GL JS with OpenFreeMap Liberty 3D & OSM fallback" },
+      { label: "AI & Search", value: "SerpApi (google_gemini, google_flights) + live FX rates" },
+    ],
+    features: [
+      "3-step trip wizard paired with an inline AI Planner Assistant (Apply / Cancel diff preview)",
+      "Day-by-day timeline editor with category costs and debounced autosave",
+      "Multi-currency budget rollup (IDR default + USD, JPY, EUR, SGD, GBP, AUD, THB, MYR, KRW)",
+      "Realtime collaborative share links (/share/[shareId]) and database-backed travel journal",
+    ],
+  },
+  {
+    id: "bil-splitter",
+    badge: "OCR · FINTECH TOOL",
+    title: "Bill Splitter (OCR)",
+    summary:
+      "Client-side receipt scanner & group bill splitter powered by Tesseract.js OCR (EN/ID), per-item person assignment, tax/discount deductions, and Indonesian bank/e-wallet presets.",
+    image: "./images/mini-bill-splitter.jpg",
+    demoUrl: "https://bil-splitter.vercel.app",
+    highlights: [
+      "In-browser OCR via Tesseract.js (eng + ind models)",
+      "Itemized person assignment & custom deductions",
+      "BCA, Mandiri, GoPay, OVO & QRIS-ready summary",
+    ],
+    tags: ["Next.js 16", "Tesseract.js", "Tailwind v4", "TypeScript"],
+    repoUrl: "https://github.com/Dhimasf-Dev/bil-splitter",
+    architecture:
+      "Zero-backend client-first Next.js 16 App Router tool. Runs Tesseract.js workers directly in the browser using bundled English and Indonesian traineddata, parses receipt line items and totals, and computes per-person shares with zero server latency.",
+    stackBreakdown: [
+      { label: "Framework", value: "Next.js 16, React 19, TypeScript" },
+      { label: "OCR Engine", value: "Tesseract.js v7 (eng.traineddata & ind.traineddata)" },
+      { label: "UI & Styling", value: "Tailwind CSS v4, Lucide React, clsx, tailwind-merge" },
+      { label: "UX Polish", value: "CameraScanner, ItemAssigner, PeopleManager, canvas-confetti" },
+    ],
+    features: [
+      "Camera capture or receipt image upload with automatic line-item & total extraction",
+      "Color-coded participant manager with multi-person item splitting",
+      "Proportional tax, service charge, and discount/deduction calculation",
+      "Preloaded Indonesian bank & e-wallet transfer details with one-tap shareable summary",
+    ],
+  },
+];
+
 export default function Home() {
   const pageRef = useRef<HTMLDivElement>(null);
   const [cvOpen, setCvOpen] = useState(false);
+  const [activeMini, setActiveMini] = useState<MiniProject | null>(null);
 
   useEffect(() => {
     const root = pageRef.current;
@@ -642,7 +751,10 @@ export default function Home() {
     animate();
 
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setCvOpen(false);
+      if (e.key === "Escape") {
+        setCvOpen(false);
+        setActiveMini(null);
+      }
     };
     window.addEventListener("keydown", onKeyDown);
 
@@ -722,16 +834,16 @@ export default function Home() {
                 <div className="goonies-hero-inner hero-copy">
                   <div className="hero-title-wrap">
                     <h1>
-                      Frontend<br />
-                      <span className="gradient-text">Software Engineer</span>
+                      Software<br />
+                      <span className="gradient-text">Engineer</span>
                     </h1>
                   </div>
 
                   {/* Revealed Hero Content on Scroll */}
                   <div className="hero-revealed">
                     <p className="intro">
-                      5+ years building fast, scalable web apps with{" "}
-                      <strong>React, Next.js, and TypeScript</strong>.
+                      5+ years building fast, scalable web apps and AI-powered tools with{" "}
+                      <strong>React, Next.js, Vue 3, TypeScript, and NestJS</strong>.
                     </p>
 
                     <div className="hero-cta-group">
@@ -773,65 +885,67 @@ export default function Home() {
             </div>
 
             <div className="mini-grid reveal">
-              <div className="mini-card scroll-parallax-item">
-                <div>
-                  <div className="mini-card-head">
-                    <span className="mini-badge">CANVAS 2D</span>
+              {MINI_PROJECTS.map((project) => (
+                <article key={project.id} className="mini-card scroll-parallax-item">
+                  <div>
+                    <div className="mini-card-head">
+                      <span className="mini-badge">{project.badge}</span>
+                      <div className="mini-head-links">
+                        <a
+                          href={project.demoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mini-link"
+                          aria-label={`Open ${project.title} live demo`}
+                        >
+                          Live Demo ↗
+                        </a>
+                        <a
+                          href={project.repoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mini-link"
+                          aria-label={`Open ${project.title} on GitHub`}
+                        >
+                          GitHub ↗
+                        </a>
+                      </div>
+                    </div>
+                    <div className="mini-thumb">
+                      <img src={project.image} alt={`${project.title} preview`} loading="lazy" />
+                      <a
+                        href={project.demoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mini-thumb-demo"
+                      >
+                        Live Demo ↗
+                      </a>
+                    </div>
+                    <h4>{project.title}</h4>
+                    <p>{project.summary}</p>
+                    <ul className="mini-highlights">
+                      {project.highlights.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
                   </div>
-                  <h4>Ambient Dino Runner</h4>
-                  <p>
-                    60fps HTML5 Canvas endless runner integrated into the hero stage with responsive physics and
-                    scroll-fade transitions.
-                  </p>
-                </div>
-                <div className="mini-card-foot">
-                  <div className="mini-card-tags">
-                    <span>Canvas API</span>
-                    <span>TypeScript</span>
-                    <span>RAF Loop</span>
+                  <div className="mini-card-foot">
+                    <div className="mini-card-tags">
+                      {project.tags.map((tag) => (
+                        <span key={tag}>{tag}</span>
+                      ))}
+                    </div>
+                    <button
+                      type="button"
+                      className="mini-inspect-btn"
+                      onClick={() => setActiveMini(project)}
+                    >
+                      Details
+                    </button>
                   </div>
-                </div>
-              </div>
-
-              <div className="mini-card scroll-parallax-item">
-                <div>
-                  <div className="mini-card-head">
-                    <span className="mini-badge">DESIGN SYSTEM</span>
-                  </div>
-                  <h4>UI Token Engine</h4>
-                  <p>
-                    Zero-runtime CSS custom property architecture for live theming, radius scales, and multi-brand
-                    component consistency.
-                  </p>
-                </div>
-                <div className="mini-card-foot">
-                  <div className="mini-card-tags">
-                    <span>CSS Variables</span>
-                    <span>React 19</span>
-                    <span>WCAG</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="mini-card scroll-parallax-item">
-                <div>
-                  <div className="mini-card-head">
-                    <span className="mini-badge">AUTOMATION</span>
-                  </div>
-                  <h4>Playwright E2E Kit</h4>
-                  <p>
-                    Modular page-object helpers and visual regression assertions built to speed up Next.js CI/CD
-                    verification.
-                  </p>
-                </div>
-                <div className="mini-card-foot">
-                  <div className="mini-card-tags">
-                    <span>Playwright</span>
-                    <span>Next.js</span>
-                    <span>CI/CD</span>
-                  </div>
-                </div>
-              </div>
+                </article>
+              ))}
             </div>
           </div>
         </section>
@@ -987,22 +1101,22 @@ export default function Home() {
                 Get in <em>touch.</em>
               </h2>
               <div className="contact-links">
-                <a href="mailto:contact@example.com" className="contact-pill">
+                <a href="mailto:dhimasf98@gmail.com" className="contact-pill">
                   <span>✉</span> EMAIL ↗
                 </a>
-                <a href="https://wa.me/" target="_blank" rel="noreferrer" className="contact-pill">
+                <a href="https://wa.me/6285156338334" target="_blank" rel="noreferrer" className="contact-pill">
                   <span>💬</span> WHATSAPP ↗
                 </a>
-                <a href="https://github.com" target="_blank" rel="noreferrer" className="contact-pill">
+                <a href="https://github.com/Dhimasf-Dev" target="_blank" rel="noreferrer" className="contact-pill">
                   <span>⌘</span> GITHUB ↗
                 </a>
-                <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="contact-pill">
+                <a href="https://linkedin.com/in/dhimas-fadhlirrahman-b74526219" target="_blank" rel="noreferrer" className="contact-pill">
                   <span>💼</span> LINKEDIN ↗
                 </a>
               </div>
             </div>
             <footer className="footer">
-              <span>© 2026 FRONTEND DEVELOPER · PORTFOLIO</span>
+              <span>© 2026 SOFTWARE ENGINEER · PORTFOLIO</span>
               <a href="#top" style={{ color: "var(--accent)" }}>BACK TO TOP ↑</a>
               <span>INDONESIA · OPEN TO REMOTE</span>
             </footer>
@@ -1017,6 +1131,89 @@ export default function Home() {
         </div>
       </main>
 
+      {/* ================= MINI PROJECT DETAIL MODAL ================= */}
+      <div
+        className={`cv-modal-backdrop ${activeMini ? "open" : ""}`}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) setActiveMini(null);
+        }}
+        role="dialog"
+        aria-modal="true"
+        aria-label={activeMini ? `${activeMini.title} details` : "Mini project details"}
+      >
+        {activeMini && (
+          <div className="cv-modal">
+            <button
+              type="button"
+              className="cv-close-btn"
+              onClick={() => setActiveMini(null)}
+              aria-label="Close project details"
+            >
+              ✕
+            </button>
+
+            <div className="cv-header">
+              <span className="mini-badge" style={{ display: "inline-block", marginBottom: 10 }}>
+                {activeMini.badge}
+              </span>
+              <h3>{activeMini.title}</h3>
+              <div className="cv-title-role">{activeMini.summary}</div>
+
+              <div className="cv-actions">
+                <a
+                  href={activeMini.demoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-cv-download"
+                >
+                  Live Demo ↗
+                </a>
+                <a
+                  href={activeMini.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-cv-print"
+                >
+                  View Repository ↗
+                </a>
+              </div>
+            </div>
+
+            <div className="mini-modal-preview">
+              <img src={activeMini.image} alt={`${activeMini.title} preview`} />
+            </div>
+
+            <div className="cv-body-section">
+              <div className="cv-section-title">Architecture</div>
+              <p style={{ fontSize: 13, lineHeight: 1.7, color: "#c8cabf", margin: 0 }}>
+                {activeMini.architecture}
+              </p>
+            </div>
+
+            <div className="cv-body-section">
+              <div className="cv-section-title">Tech Stack</div>
+              <div className="mini-modal-grid">
+                {activeMini.stackBreakdown.map((item) => (
+                  <div key={item.label} className="mini-modal-stack-box">
+                    <div className="mini-modal-stack-label">{item.label}</div>
+                    <div className="mini-modal-stack-val">{item.value}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="cv-body-section" style={{ marginBottom: 0 }}>
+              <div className="cv-section-title">Key Capabilities</div>
+              <ul className="cv-bullets">
+                {activeMini.features.map((feat) => (
+                  <li key={feat}>{feat}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        )}
+      </div>
+
       {/* ================= CURRICULUM VITAE MODAL ================= */}
       <div
         className={`cv-modal-backdrop ${cvOpen ? "open" : ""}`}
@@ -1025,7 +1222,7 @@ export default function Home() {
         }}
         role="dialog"
         aria-modal="true"
-        aria-label="Frontend Developer Curriculum Vitae"
+        aria-label="Software Engineer Curriculum Vitae"
       >
         <div className="cv-modal">
           <button
@@ -1038,8 +1235,8 @@ export default function Home() {
           </button>
 
           <div className="cv-header">
-            <h3>FRONTEND DEVELOPER</h3>
-            <div className="cv-title-role">Frontend Developer · Web Specialist</div>
+            <h3>SOFTWARE ENGINEER</h3>
+            <div className="cv-title-role">Software Engineer · Full-Stack &amp; AI Systems</div>
             <div style={{ font: "11px var(--mono)", color: "var(--muted)", lineHeight: 1.6 }}>
               Indonesia &nbsp;•&nbsp; contact@example.com &nbsp;•&nbsp; GitHub &nbsp;•&nbsp; LinkedIn
             </div>
@@ -1066,10 +1263,10 @@ export default function Home() {
           <div className="cv-body-section">
             <div className="cv-section-title">Summary</div>
             <p style={{ fontSize: 13, lineHeight: 1.7, color: "#c8cabf", margin: 0 }}>
-              Results-driven Frontend Developer with over 5 years of experience building high-performance, scalable web
-              applications using React.js, Next.js, and TypeScript. Proven track record of optimizing front-end performance,
-              reducing development timelines by up to 40%, and delivering resilient internal systems and SaaS dashboards.
-              Expert in modern UI architectures, automated testing, and prompt-driven AI workflows.
+              Results-driven Software Engineer with over 5 years of experience building high-performance, scalable web
+              applications and AI-powered tools using React.js, Next.js, Vue 3, TypeScript, and NestJS. Proven track
+              record of optimizing front-end performance, reducing development timelines by up to 40%, and delivering
+              resilient internal systems, SaaS dashboards, and RAG/OCR workflows.
             </p>
           </div>
 
@@ -1202,19 +1399,19 @@ export default function Home() {
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px", fontSize: 13, color: "#b7b9ab" }}>
               <div>
                 <strong style={{ color: "var(--ink)", display: "block", marginBottom: 3 }}>Frontend:</strong>
-                React.js, Next.js, TypeScript, JavaScript (ES6+), HTML5, CSS3
+                React.js, Next.js, Vue 3, Vite, TypeScript, JavaScript (ES6+), HTML5, CSS3
               </div>
               <div>
                 <strong style={{ color: "var(--ink)", display: "block", marginBottom: 3 }}>Styling &amp; State:</strong>
-                Tailwind CSS, MUI, Styled Components, Redux Toolkit, Zustand
+                Tailwind CSS, MUI, Styled Components, Redux Toolkit, Zustand, Pinia, MapLibre GL JS
               </div>
               <div>
                 <strong style={{ color: "var(--ink)", display: "block", marginBottom: 3 }}>Data Fetching &amp; AI:</strong>
-                React Query, Axios, REST API, AI Coding tools (Cursor), Prompt-driven workflows
+                TanStack Query, Axios, REST API, RAG (pgvector), Tesseract.js OCR, SerpApi Gemini, Cursor, Prompt-driven workflows
               </div>
               <div>
-                <strong style={{ color: "var(--ink)", display: "block", marginBottom: 3 }}>Tools &amp; Practices:</strong>
-                Git, GitHub, GitLab, Vercel, CI/CD, Playwright, Performance Optimization, Agile/Scrum
+                <strong style={{ color: "var(--ink)", display: "block", marginBottom: 3 }}>Backend, Tools &amp; Practices:</strong>
+                Supabase (Auth, Postgres, Realtime, Storage), NestJS, Redis/BullMQ, PDF.js, Docker, Git, GitHub, GitLab, Vercel, CI/CD, Playwright, Agile/Scrum
               </div>
             </div>
           </div>

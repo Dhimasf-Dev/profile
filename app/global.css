@@ -1051,40 +1051,6 @@ section {
   background: radial-gradient(circle at 80% 10%, rgba(0, 210, 255, 0.04), transparent 60%);
 }
 
-.mini-tabs {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 38px;
-  flex-wrap: wrap;
-  background: rgba(255, 255, 255, 0.03);
-  padding: 6px;
-  border-radius: 30px;
-  border: 1px solid var(--line);
-  width: fit-content;
-}
-
-.mini-tab-btn {
-  padding: 8px 20px;
-  font: 11.5px var(--mono);
-  font-weight: 500;
-  color: var(--ink-secondary);
-  border-radius: 24px;
-  background: transparent;
-  transition: all 0.2s ease;
-}
-
-.mini-tab-btn.active {
-  background: var(--accent);
-  color: #07090e;
-  font-weight: 700;
-  box-shadow: 0 0 16px rgba(0, 245, 160, 0.3);
-}
-
-.mini-tab-btn:not(.active):hover {
-  color: #fff;
-  background: rgba(255, 255, 255, 0.05);
-}
-
 .mini-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
@@ -1143,95 +1109,6 @@ section {
   margin: 0 0 22px;
 }
 
-/* Interactive Demos */
-.interactive-demo {
-  background: rgba(7, 9, 14, 0.7);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 18px;
-  margin-bottom: 22px;
-}
-
-.demo-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-
-.demo-row:last-child {
-  margin-bottom: 0;
-}
-
-.demo-label {
-  font: 11px var(--mono);
-  color: var(--ink-secondary);
-}
-
-.demo-toggle {
-  width: 46px;
-  height: 24px;
-  background: #1e293b;
-  border-radius: 14px;
-  position: relative;
-  cursor: pointer;
-  transition: background 0.25s;
-}
-
-.demo-toggle.on {
-  background: var(--accent);
-}
-
-.demo-toggle-thumb {
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: #fff;
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-}
-
-.demo-toggle.on .demo-toggle-thumb {
-  transform: translateX(22px);
-  background: #07090e;
-}
-
-.demo-counter-btn {
-  background: linear-gradient(135deg, rgba(0, 245, 160, 0.16), rgba(0, 210, 255, 0.12));
-  border: 1px solid var(--line-neon);
-  color: var(--accent);
-  padding: 6px 14px;
-  border-radius: 8px;
-  font: 11px var(--mono);
-  font-weight: 600;
-  transition: all 0.2s;
-}
-
-.demo-counter-btn:hover {
-  background: var(--accent);
-  color: #07090e;
-}
-
-.demo-vitals-meter {
-  height: 6px;
-  background: #1e293b;
-  border-radius: 3px;
-  overflow: hidden;
-  margin-top: 8px;
-}
-
-.demo-vitals-bar {
-  height: 100%;
-  background: linear-gradient(90deg, var(--accent), var(--accent-cyan));
-  border-radius: 3px;
-  transition: width 0.3s ease;
-  box-shadow: 0 0 8px var(--accent-glow);
-}
-
 .mini-card-foot {
   display: flex;
   justify-content: space-between;
@@ -1257,6 +1134,159 @@ section {
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.mini-link:hover {
+  opacity: 0.85;
+  transform: translateY(-1px);
+}
+
+.mini-highlights {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mini-highlights li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #cbd5e1;
+}
+
+.mini-highlights li::before {
+  content: "›";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-weight: 700;
+}
+
+.mini-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.mini-inspect-btn {
+  font: 11px var(--mono);
+  font-weight: 600;
+  color: #07090e;
+  background: var(--accent);
+  padding: 6px 12px;
+  border-radius: 8px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mini-inspect-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 16px rgba(0, 245, 160, 0.35);
+}
+
+.mini-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #07090e;
+  margin-bottom: 18px;
+}
+
+.mini-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mini-card:hover .mini-thumb img {
+  transform: scale(1.04);
+}
+
+.mini-thumb-demo {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  font: 10.5px var(--mono);
+  font-weight: 600;
+  color: #07090e;
+  background: rgba(0, 245, 160, 0.92);
+  padding: 4px 10px;
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.mini-thumb-demo:hover {
+  background: #fff;
+  transform: translateY(-1px);
+}
+
+.mini-head-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mini-modal-preview {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #07090e;
+  margin-bottom: 20px;
+}
+
+.mini-modal-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mini-modal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.mini-modal-stack-box {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.mini-modal-stack-label {
+  font: 10px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.mini-modal-stack-val {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #cbd5e1;
+}
+
+@media (max-width: 640px) {
+  .mini-modal-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* ================= CV MODAL & CV SECTION ================= */
@@ -1953,23 +1983,6 @@ section {
   }
 
   /* Mini Apps */
-  .mini-tabs {
-    width: 100%;
-    overflow-x: auto;
-    flex-wrap: nowrap;
-    padding: 4px;
-    border-radius: 20px;
-    -webkit-overflow-scrolling: touch;
-    margin-bottom: 24px;
-  }
-
-  .mini-tab-btn {
-    padding: 6px 13px;
-    font-size: 10.5px;
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-
   .mini-grid {
     grid-template-columns: 1fr;
     gap: 18px;
@@ -1982,10 +1995,6 @@ section {
 
   .mini-card h4 {
     font-size: 19px;
-  }
-
-  .interactive-demo {
-    padding: 14px;
   }
 
   /* Contact & Footer */

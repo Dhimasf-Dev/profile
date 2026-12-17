@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./global.css";
 
 export const metadata: Metadata = {
-  title: "Frontend Developer — Portfolio",
-  description: "Results-driven Frontend Developer with over 5 years of experience building high-performance, scalable web applications using React.js, Next.js, and TypeScript.",
+  title: "Software Engineer — Portfolio",
+  description: "Results-driven Software Engineer with over 5 years of experience building high-performance, scalable web applications and AI-powered tools using React, Next.js, Vue 3, TypeScript, and NestJS.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

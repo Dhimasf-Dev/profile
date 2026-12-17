@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="675" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#07090e"/>
+      <stop offset="1" stop-color="#0b111d"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(260 150) rotate(35) scale(420 260)">
+      <stop stop-color="#00f5a0" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#00f5a0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(960 520) rotate(-25) scale(420 260)">
+      <stop stop-color="#00d2ff" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#00d2ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#glow1)"/>
+  <rect width="1200" height="675" fill="url(#glow2)"/>
+
+  <!-- App Window -->
+  <rect x="64" y="48" width="1072" height="579" rx="18" fill="#0d1320" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Top Bar -->
+  <rect x="64" y="48" width="1072" height="52" rx="18" fill="#101827"/>
+  <rect x="64" y="84" width="1072" height="16" fill="#101827"/>
+  <line x1="64" y1="100" x2="1136" y2="100" stroke="#1e293b" stroke-width="1"/>
+  <circle cx="96" cy="74" r="6" fill="#ef4444" fill-opacity="0.8"/>
+  <circle cx="116" cy="74" r="6" fill="#f59e0b" fill-opacity="0.8"/>
+  <circle cx="136" cy="74" r="6" fill="#00f5a0" fill-opacity="0.8"/>
+  <rect x="172" y="63" width="220" height="22" rx="6" fill="#07090e" stroke="#1e293b"/>
+  <text x="188" y="78" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Papertrail · RAG Workspace</text>
+
+  <!-- Format Pills -->
+  <rect x="900" y="62" width="52" height="24" rx="6" fill="#00f5a0" fill-opacity="0.14" stroke="#00f5a0" stroke-opacity="0.45"/>
+  <text x="914" y="78" fill="#00f5a0" font-family="ui-monospace, monospace" font-size="11" font-weight="700">PDF</text>
+  <rect x="960" y="62" width="52" height="24" rx="6" fill="#1e293b"/>
+  <text x="976" y="78" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11">CSV</text>
+  <rect x="1020" y="62" width="90" height="24" rx="6" fill="#00d2ff" fill-opacity="0.14" stroke="#00d2ff" stroke-opacity="0.4"/>
+  <text x="1034" y="78" fill="#00d2ff" font-family="ui-monospace, monospace" font-size="11" font-weight="700">Convert ▾</text>
+
+  <!-- Left Pane: PDF Reader -->
+  <rect x="88" y="120" width="520" height="482" rx="12" fill="#07090e" stroke="#1e293b"/>
+  <text x="112" y="150" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Q4_Architecture_Report.pdf</text>
+  <rect x="514" y="132" width="74" height="24" rx="6" fill="#111a2b" stroke="#1e293b"/>
+  <text x="526" y="148" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">p. 4 / 18</text>
+
+  <!-- Document Lines & Highlighted Citation -->
+  <rect x="112" y="176" width="472" height="12" rx="4" fill="#1e293b"/>
+  <rect x="112" y="200" width="420" height="12" rx="4" fill="#1e293b"/>
+  <rect x="112" y="224" width="456" height="12" rx="4" fill="#1e293b"/>
+
+  <!-- Highlighted RAG Chunk -->
+  <rect x="104" y="252" width="488" height="84" rx="8" fill="#00f5a0" fill-opacity="0.08" stroke="#00f5a0" stroke-opacity="0.45"/>
+  <rect x="116" y="266" width="460" height="12" rx="4" fill="#00f5a0" fill-opacity="0.45"/>
+  <rect x="116" y="290" width="430" height="12" rx="4" fill="#00f5a0" fill-opacity="0.35"/>
+  <rect x="116" y="314" width="290" height="12" rx="4" fill="#00f5a0" fill-opacity="0.28"/>
+
+  <rect x="112" y="356" width="466" height="12" rx="4" fill="#1e293b"/>
+  <rect x="112" y="380" width="440" height="12" rx="4" fill="#1e293b"/>
+  <rect x="112" y="404" width="380" height="12" rx="4" fill="#1e293b"/>
+
+  <!-- pgvector index bar -->
+  <rect x="112" y="446" width="472" height="132" rx="10" fill="#0d1320" stroke="#1e293b"/>
+  <text x="132" y="474" fill="#00d2ff" font-family="ui-monospace, monospace" font-size="11" font-weight="700">PGVECTOR CHUNK INDEX · 42 EMBEDDINGS</text>
+  <rect x="132" y="494" width="432" height="8" rx="4" fill="#1e293b"/>
+  <rect x="132" y="494" width="368" height="8" rx="4" fill="#00f5a0"/>
+  <rect x="132" y="518" width="132" height="40" rx="8" fill="#111a2b" stroke="#1e293b"/>
+  <text x="148" y="542" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11">Chunk #14 · 0.94</text>
+  <rect x="278" y="518" width="132" height="40" rx="8" fill="#111a2b" stroke="#1e293b"/>
+  <text x="294" y="542" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11">Chunk #15 · 0.91</text>
+  <rect x="424" y="518" width="140" height="40" rx="8" fill="#111a2b" stroke="#1e293b"/>
+  <text x="440" y="542" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11">Summary Ready</text>
+
+  <!-- Right Pane: Streamed RAG Chat -->
+  <rect x="628" y="120" width="484" height="482" rx="12" fill="#07090e" stroke="#1e293b"/>
+  <text x="652" y="150" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="14" font-weight="700">AI Document Chat</text>
+  <circle cx="1076" cy="144" r="5" fill="#00f5a0"/>
+  <text x="1020" y="148" fill="#00f5a0" font-family="ui-monospace, monospace" font-size="11">STREAM</text>
+
+  <!-- User Prompt -->
+  <rect x="740" y="176" width="348" height="58" rx="10" fill="#111a2b" stroke="#1e293b"/>
+  <text x="760" y="201" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="12.5">Summarize the storage security checks</text>
+  <text x="760" y="220" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">and cite the exact pages.</text>
+
+  <!-- AI Response -->
+  <rect x="652" y="254" width="436" height="224" rx="12" fill="#0d1320" stroke="#00f5a0" stroke-opacity="0.35"/>
+  <text x="674" y="282" fill="#00f5a0" font-family="ui-monospace, monospace" font-size="11" font-weight="700">PAPERTRAIL AI</text>
+  <rect x="674" y="300" width="388" height="11" rx="4" fill="#cbd5e1" fill-opacity="0.75"/>
+  <rect x="674" y="322" width="364" height="11" rx="4" fill="#cbd5e1" fill-opacity="0.65"/>
+  <rect x="674" y="344" width="380" height="11" rx="4" fill="#cbd5e1" fill-opacity="0.65"/>
+  <rect x="674" y="366" width="290" height="11" rx="4" fill="#cbd5e1" fill-opacity="0.55"/>
+
+  <!-- Citation Badges -->
+  <rect x="674" y="402" width="96" height="28" rx="7" fill="#00f5a0" fill-opacity="0.14" stroke="#00f5a0" stroke-opacity="0.5"/>
+  <text x="690" y="420" fill="#00f5a0" font-family="ui-monospace, monospace" font-size="11" font-weight="700">Page 4 ↗</text>
+  <rect x="782" y="402" width="96" height="28" rx="7" fill="#00d2ff" fill-opacity="0.14" stroke="#00d2ff" stroke-opacity="0.45"/>
+  <text x="798" y="420" fill="#00d2ff" font-family="ui-monospace, monospace" font-size="11" font-weight="700">Page 7 ↗</text>
+
+  <!-- Chat Input -->
+  <rect x="652" y="528" width="436" height="50" rx="10" fill="#101827" stroke="#1e293b"/>
+  <text x="672" y="558" fill="#64748b" font-family="system-ui, sans-serif" font-size="12.5">Ask anything about this document...</text>
+  <rect x="1028" y="538" width="48" height="30" rx="7" fill="#00f5a0"/>
+  <text x="1044" y="557" fill="#07090e" font-family="ui-monospace, monospace" font-size="12" font-weight="700">→</text>
+</svg>
