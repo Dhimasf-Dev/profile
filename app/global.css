@@ -1317,11 +1317,17 @@ section {
   width: min(860px, 100%);
   max-height: 90vh;
   overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
   box-shadow: 0 40px 100px rgba(0, 0, 0, 0.85), 0 0 50px rgba(0, 245, 160, 0.1);
   padding: 40px 44px;
   position: relative;
   transform: translateY(20px);
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cv-modal::-webkit-scrollbar {
+  display: none;
 }
 
 .cv-modal-backdrop.open .cv-modal {
@@ -2048,45 +2054,123 @@ section {
   }
 }
 
+.cv-print-table,
+.cv-print-body,
+.cv-print-row,
+.cv-print-cell {
+  display: block;
+}
+
+.cv-print-head-spacer,
+.cv-print-foot-spacer {
+  display: none;
+}
+
 @media print {
+  @page {
+    margin: 0;
+    size: A4;
+  }
+
   body {
     background: #fff !important;
-    color: #000 !important;
+    color: #111827 !important;
   }
 
   .grain,
-  .nav,
-  .hero,
-  .visual,
-  #about,
-  #work,
-  #mini-portfolio,
-  #experience,
-  #contact,
+  .starfield-container,
+  .scroll-progress-bar,
+  header,
+  main,
+  footer,
   .cv-close-btn,
-  .cv-actions {
+  .cv-actions,
+  .cv-modal-backdrop:not(.cv-sheet-backdrop) {
     display: none !important;
   }
 
-  .cv-modal-backdrop {
+  .cv-sheet-backdrop {
     position: static !important;
-    background: none !important;
+    inset: auto !important;
+    display: block !important;
+    background: #fff !important;
+    backdrop-filter: none !important;
     padding: 0 !important;
     opacity: 1 !important;
     pointer-events: auto !important;
   }
 
-  .cv-modal {
+  .cv-print-table {
+    display: table !important;
+    width: 100% !important;
+    border-collapse: collapse !important;
+  }
+
+  .cv-print-head-spacer {
+    display: table-header-group !important;
+  }
+
+  .cv-print-foot-spacer {
+    display: table-footer-group !important;
+  }
+
+  .cv-print-head-spacer td,
+  .cv-print-foot-spacer td {
+    height: 14mm !important;
+    padding: 0 !important;
+  }
+
+  .cv-print-body {
+    display: table-row-group !important;
+  }
+
+  .cv-print-row {
+    display: table-row !important;
+  }
+
+  .cv-print-cell {
+    display: table-cell !important;
+    padding: 0 14mm !important;
+  }
+
+  .cv-sheet-backdrop .cv-modal {
+    background: #fff !important;
     border: none !important;
     box-shadow: none !important;
     width: 100% !important;
+    max-width: 100% !important;
     max-height: none !important;
+    overflow: visible !important;
     padding: 0 !important;
-    color: #000 !important;
+    transform: none !important;
+    color: #111827 !important;
   }
 
-  .cv-title-role,
-  .cv-section-title {
-    color: #000 !important;
+  .cv-sheet-backdrop .cv-header {
+    border-bottom-color: #d1d5db !important;
+  }
+
+  .cv-sheet-backdrop .cv-header h3,
+  .cv-sheet-backdrop .cv-item-title,
+  .cv-sheet-backdrop strong {
+    color: #111827 !important;
+  }
+
+  .cv-sheet-backdrop .cv-title-role,
+  .cv-sheet-backdrop .cv-section-title {
+    color: #047857 !important;
+    border-bottom-color: #d1d5db !important;
+  }
+
+  .cv-sheet-backdrop .cv-item-date,
+  .cv-sheet-backdrop .cv-item-sub,
+  .cv-sheet-backdrop .cv-bullets li,
+  .cv-sheet-backdrop p,
+  .cv-sheet-backdrop div {
+    color: #374151 !important;
+  }
+
+  .cv-sheet-backdrop .cv-item {
+    break-inside: avoid;
   }
 }

@@ -234,7 +234,7 @@ function DinoRunner() {
       s.dinoY = groundY;
       s.dinoVy = jumpVel;
       s.isJumping = true;
-      s.speed = isMobile ? 5 : 6;
+      s.speed = isMobile ? 4 : 4.5;
       s.obstacles = [];
       s.nextObstacleIn = 70;
       setScore(0);
@@ -312,8 +312,12 @@ function DinoRunner() {
     window.addEventListener("resize", onResize);
 
     let animId = 0;
+    let lastTime = performance.now();
 
-    const loop = () => {
+    const loop = (now: number) => {
+      const dt = Math.min(2.5, Math.max(0.25, (now - lastTime) / (1000 / 60)));
+      lastTime = now;
+
       const s = stateRef.current;
       ctx.clearRect(0, 0, width, height);
 
@@ -326,9 +330,9 @@ function DinoRunner() {
         s.dinoY = groundY;
       }
 
-      // Logic
+      // Logic (delta-normalized to 60fps so 120Hz/144Hz displays don't run 2x faster)
       if (s.gameState === "running") {
-        s.frames++;
+        s.frames += dt;
         const nextScore = Math.floor(s.frames / 4);
         if (nextScore !== s.score) {
           s.score = nextScore;
@@ -338,15 +342,15 @@ function DinoRunner() {
             setHighScore(nextScore);
           }
         }
-        s.speed = Math.min(12, (isMobile ? 5 : 6) + s.score * 0.0035);
+        s.speed = Math.min(9.5, (isMobile ? 4 : 4.5) + s.score * 0.002);
 
         // Ground scroll
-        s.groundOffset = (s.groundOffset + s.speed) % 45;
+        s.groundOffset = (s.groundOffset + s.speed * dt) % 45;
 
         // Jump physics
         if (s.isJumping) {
-          s.dinoVy += isMobile ? 0.6 : 0.65;
-          s.dinoY += s.dinoVy;
+          s.dinoVy += (isMobile ? 0.6 : 0.65) * dt;
+          s.dinoY += s.dinoVy * dt;
           if (s.dinoY >= groundY) {
             s.dinoY = groundY;
             s.dinoVy = 0;
@@ -355,7 +359,7 @@ function DinoRunner() {
         }
 
         // Spawn obstacles
-        s.nextObstacleIn--;
+        s.nextObstacleIn -= dt;
         if (s.nextObstacleIn <= 0) {
           const type = Math.random() > 0.4 ? 1 : 2;
           s.obstacles.push({
@@ -364,7 +368,7 @@ function DinoRunner() {
             h: isMobile ? (type === 1 ? 32 : 38) : (type === 1 ? 44 : 50),
             type,
           });
-          s.nextObstacleIn = Math.floor((isMobile ? 55 : 65) + Math.random() * (isMobile ? 45 : 55));
+          s.nextObstacleIn = Math.floor((isMobile ? 65 : 75) + Math.random() * (isMobile ? 45 : 55));
         }
 
         // Move obstacles & collision
@@ -374,7 +378,7 @@ function DinoRunner() {
 
         for (let i = s.obstacles.length - 1; i >= 0; i--) {
           const obs = s.obstacles[i];
-          obs.x -= s.speed;
+          obs.x -= s.speed * dt;
 
           const obsBox = { x: obs.x + 3, y: groundY - obs.h + 2, w: obs.w - 6, h: obs.h - 3 };
           if (
@@ -595,6 +599,13 @@ export default function Home() {
   const pageRef = useRef<HTMLDivElement>(null);
   const [cvOpen, setCvOpen] = useState(false);
   const [activeMini, setActiveMini] = useState<MiniProject | null>(null);
+
+  const handlePrintCv = useCallback(() => {
+    const prevTitle = document.title;
+    document.title = "Dhimas_Fadhlirrahman_CV";
+    window.print();
+    document.title = prevTitle;
+  }, []);
 
   useEffect(() => {
     const root = pageRef.current;
@@ -1116,7 +1127,7 @@ export default function Home() {
               </div>
             </div>
             <footer className="footer">
-              <span>© 2026 SOFTWARE ENGINEER · PORTFOLIO</span>
+              <span>© 2026 · PORTFOLIO</span>
               <a href="#top" style={{ color: "var(--accent)" }}>BACK TO TOP ↑</a>
               <span>INDONESIA · OPEN TO REMOTE</span>
             </footer>
@@ -1216,7 +1227,7 @@ export default function Home() {
 
       {/* ================= CURRICULUM VITAE MODAL ================= */}
       <div
-        className={`cv-modal-backdrop ${cvOpen ? "open" : ""}`}
+        className={`cv-modal-backdrop cv-sheet-backdrop ${cvOpen ? "open" : ""}`}
         onClick={(e) => {
           if (e.target === e.currentTarget) setCvOpen(false);
         }}
@@ -1234,227 +1245,275 @@ export default function Home() {
             ✕
           </button>
 
-          <div className="cv-header">
-            <h3>SOFTWARE ENGINEER</h3>
-            <div className="cv-title-role">Software Engineer · Full-Stack &amp; AI Systems</div>
-            <div style={{ font: "11px var(--mono)", color: "var(--muted)", lineHeight: 1.6 }}>
-              Indonesia &nbsp;•&nbsp; contact@example.com &nbsp;•&nbsp; GitHub &nbsp;•&nbsp; LinkedIn
-            </div>
+          <table className="cv-print-table">
+            <thead className="cv-print-head-spacer" aria-hidden="true">
+              <tr>
+                <td />
+              </tr>
+            </thead>
+            <tfoot className="cv-print-foot-spacer" aria-hidden="true">
+              <tr>
+                <td />
+              </tr>
+            </tfoot>
+            <tbody className="cv-print-body">
+              <tr className="cv-print-row">
+                <td className="cv-print-cell">
+                  <div className="cv-header">
+                    <h3>DHIMAS FADHLIRRAHMAN</h3>
+                    <div className="cv-title-role">Software Engineer · Frontend Developer · Full-Stack · AI Systems</div>
+                    <div style={{ font: "11px var(--mono)", color: "var(--muted)", lineHeight: 1.6 }}>
+                      Indonesia &nbsp;•&nbsp;{" "}
+                      <a href="mailto:dhimasf98@gmail.com" style={{ color: "var(--ink-secondary)", textDecoration: "underline" }}>
+                        Email
+                      </a>{" "}
+                      &nbsp;•&nbsp;{" "}
+                      <a
+                        href="https://github.com/Dhimasf-Dev"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{ color: "var(--ink-secondary)", textDecoration: "underline" }}
+                      >
+                        GitHub
+                      </a>{" "}
+                      &nbsp;•&nbsp;{" "}
+                      <a
+                        href="https://linkedin.com/in/dhimas-fadhlirrahman-b74526219"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{ color: "var(--ink-secondary)", textDecoration: "underline" }}
+                      >
+                        LinkedIn
+                      </a>{" "}
+                      &nbsp;•&nbsp;{" "}
+                      <a
+                        href="https://dhimasf-dev.github.io/profile/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{ color: "var(--ink-secondary)", textDecoration: "underline" }}
+                      >
+                        Portfolio
+                      </a>
+                    </div>
 
-            <div className="cv-actions">
-              <a
-                href="/cv.pdf"
-                download="Frontend_Developer_CV.pdf"
-                className="btn-cv-download"
-              >
-                <span>⬇</span> Download CV (PDF)
-              </a>
-              <button
-                type="button"
-                className="btn-cv-print"
-                onClick={() => window.print()}
-              >
-                <span>🖨</span> Print / Save View
-              </button>
-            </div>
-          </div>
+                    <div className="cv-actions">
+                      <button
+                        type="button"
+                        className="btn-cv-download"
+                        onClick={handlePrintCv}
+                      >
+                        <span>⬇</span> Download CV (PDF)
+                      </button>
+                      <button
+                        type="button"
+                        className="btn-cv-print"
+                        onClick={handlePrintCv}
+                      >
+                        <span>🖨</span> Print / Save View
+                      </button>
+                    </div>
+                  </div>
 
-          {/* CV Section 1: Summary */}
-          <div className="cv-body-section">
-            <div className="cv-section-title">Summary</div>
-            <p style={{ fontSize: 13, lineHeight: 1.7, color: "#c8cabf", margin: 0 }}>
-              Results-driven Software Engineer with over 5 years of experience building high-performance, scalable web
-              applications and AI-powered tools using React.js, Next.js, Vue 3, TypeScript, and NestJS. Proven track
-              record of optimizing front-end performance, reducing development timelines by up to 40%, and delivering
-              resilient internal systems, SaaS dashboards, and RAG/OCR workflows.
-            </p>
-          </div>
+                  {/* CV Section 1: Summary */}
+                  <div className="cv-body-section">
+                    <div className="cv-section-title">Summary</div>
+                    <p style={{ fontSize: 13, lineHeight: 1.7, color: "#c8cabf", margin: 0 }}>
+                      Results-driven Software Engineer with over 5 years of experience building high-performance, scalable web
+                      applications and AI-powered tools using React.js, Next.js, Vue 3, TypeScript, and NestJS. Proven track
+                      record of optimizing front-end performance, reducing development timelines by up to 40%, and delivering
+                      resilient internal systems, SaaS dashboards, and RAG/OCR workflows.
+                    </p>
+                  </div>
 
-          {/* CV Section 2: Experience */}
-          <div className="cv-body-section">
-            <div className="cv-section-title">Experience</div>
+                  {/* CV Section 2: Experience */}
+                  <div className="cv-body-section">
+                    <div className="cv-section-title">Experience</div>
 
-            <div className="cv-item">
-              <div className="cv-item-header">
-                <span className="cv-item-title">
-                  Frontend Developer — PT Creative Mobile Adventure (Boost)
-                </span>
-                <span className="cv-item-date">May 2026 – Present</span>
-              </div>
-              <ul className="cv-bullets">
-                <li>
-                  Architected and maintained a comprehensive TechOps dashboard to monitor real-time transaction
-                  activity, database health, and operational logs, significantly enhancing system visibility and incident
-                  response times.
-                </li>
-                <li>
-                  Engineered and deployed an end-to-end testing suite with Playwright, elevating deployment reliability
-                  and cutting manual QA overhead.
-                </li>
-                <li>
-                  Developed robust automation scripts to streamline internal operational workflows, ensuring cross-platform
-                  data integrity and UI consistency.
-                </li>
-                <li>
-                  Leveraged Next.js SSR capabilities and strict TypeScript implementations to deliver highly resilient and
-                  maintainable internal tools.
-                </li>
-              </ul>
-            </div>
+                    <div className="cv-item">
+                      <div className="cv-item-header">
+                        <span className="cv-item-title">
+                          Frontend Developer — PT Creative Mobile Adventure (Boost)
+                        </span>
+                        <span className="cv-item-date">May 2026 – Present</span>
+                      </div>
+                      <ul className="cv-bullets">
+                        <li>
+                          Architected and maintained a comprehensive TechOps dashboard to monitor real-time transaction
+                          activity, database health, and operational logs, significantly enhancing system visibility and incident
+                          response times.
+                        </li>
+                        <li>
+                          Engineered and deployed an end-to-end testing suite with Playwright, elevating deployment reliability
+                          and cutting manual QA overhead.
+                        </li>
+                        <li>
+                          Developed robust automation scripts to streamline internal operational workflows, ensuring cross-platform
+                          data integrity and UI consistency.
+                        </li>
+                        <li>
+                          Leveraged Next.js SSR capabilities and strict TypeScript implementations to deliver highly resilient and
+                          maintainable internal tools.
+                        </li>
+                      </ul>
+                    </div>
 
-            <div className="cv-item">
-              <div className="cv-item-header">
-                <span className="cv-item-title">Frontend Developer — PT Tiket Digital Raya</span>
-                <span className="cv-item-date">May 2025 – Feb 2026</span>
-              </div>
-              <ul className="cv-bullets">
-                <li>
-                  Engineered the frontend development of a scalable Web Ticket Booking platform and Web Admin Dashboard
-                  designed for high-traffic readiness.
-                </li>
-                <li>
-                  Refactored core platform modules, optimizing bundle size and API calls to achieve significantly faster
-                  load performance.
-                </li>
-                <li>
-                  Designed and built a scalable internal component library using React and TypeScript, accelerating UI
-                  feature delivery by 40% across engineering teams.
-                </li>
-                <li>
-                  Implemented responsive and accessible UI components aligned with the company’s design system.
-                </li>
-              </ul>
-            </div>
+                    <div className="cv-item">
+                      <div className="cv-item-header">
+                        <span className="cv-item-title">Frontend Developer — PT Tiket Digital Raya</span>
+                        <span className="cv-item-date">May 2025 – Feb 2026</span>
+                      </div>
+                      <ul className="cv-bullets">
+                        <li>
+                          Engineered the frontend development of a scalable Web Ticket Booking platform and Web Admin Dashboard
+                          designed for high-traffic readiness.
+                        </li>
+                        <li>
+                          Refactored core platform modules, optimizing bundle size and API calls to achieve significantly faster
+                          load performance.
+                        </li>
+                        <li>
+                          Designed and built a scalable internal component library using React and TypeScript, accelerating UI
+                          feature delivery by 40% across engineering teams.
+                        </li>
+                        <li>
+                          Implemented responsive and accessible UI components aligned with the company’s design system.
+                        </li>
+                      </ul>
+                    </div>
 
-            <div className="cv-item">
-              <div className="cv-item-header">
-                <span className="cv-item-title">Frontend Developer — PT Qoin Digital Indonesia</span>
-                <span className="cv-item-date">May 2022 – May 2025</span>
-              </div>
-              <ul className="cv-bullets">
-                <li>
-                  Developed high-performing SaaS dashboards using Next.js, React.js, and TypeScript, delivering adaptive
-                  and fully responsive user interfaces.
-                </li>
-                <li>
-                  Created a standardized reusable design system that accelerated modular feature rollout across product teams.
-                </li>
-                <li>
-                  Optimized data-fetching architecture and established Git collaboration standards to increase team efficiency
-                  and code quality.
-                </li>
-                <li>Collaborated with UI/UX teams to implement web designs effectively.</li>
-              </ul>
-            </div>
+                    <div className="cv-item">
+                      <div className="cv-item-header">
+                        <span className="cv-item-title">Frontend Developer — PT Qoin Digital Indonesia</span>
+                        <span className="cv-item-date">May 2022 – May 2025</span>
+                      </div>
+                      <ul className="cv-bullets">
+                        <li>
+                          Developed high-performing SaaS dashboards using Next.js, React.js, and TypeScript, delivering adaptive
+                          and fully responsive user interfaces.
+                        </li>
+                        <li>
+                          Created a standardized reusable design system that accelerated modular feature rollout across product teams.
+                        </li>
+                        <li>
+                          Optimized data-fetching architecture and established Git collaboration standards to increase team efficiency
+                          and code quality.
+                        </li>
+                        <li>Collaborated with UI/UX teams to implement web designs effectively.</li>
+                      </ul>
+                    </div>
 
-            <div className="cv-item">
-              <div className="cv-item-header">
-                <span className="cv-item-title">
-                  Freelance Frontend Developer — PT AEN Murtic Zaya Grup
-                </span>
-                <span className="cv-item-date">May 2022 – Dec 2022</span>
-              </div>
-              <ul className="cv-bullets">
-                <li>
-                  Engineered the user interface for Hijooin.com and the Hijooin Management System leveraging Next.js and React.js.
-                </li>
-                <li>
-                  Boosted web performance and resolved critical production bugs to ensure successful product launch readiness.
-                </li>
-              </ul>
-            </div>
+                    <div className="cv-item">
+                      <div className="cv-item-header">
+                        <span className="cv-item-title">
+                          Freelance Frontend Developer — PT AEN Murtic Zaya Grup
+                        </span>
+                        <span className="cv-item-date">May 2022 – Dec 2022</span>
+                      </div>
+                      <ul className="cv-bullets">
+                        <li>
+                          Engineered the user interface for Hijooin.com and the Hijooin Management System leveraging Next.js and React.js.
+                        </li>
+                        <li>
+                          Boosted web performance and resolved critical production bugs to ensure successful product launch readiness.
+                        </li>
+                      </ul>
+                    </div>
 
-            <div className="cv-item">
-              <div className="cv-item-header">
-                <span className="cv-item-title">
-                  Fullstack Developer — PT Akselerasi Teknologi Investama
-                </span>
-                <span className="cv-item-date">Jun 2021 – Apr 2022</span>
-              </div>
-              <ul className="cv-bullets">
-                <li>
-                  Built and deployed the Electronic Management Penyidik system using React.js and TypeScript.
-                </li>
-                <li>
-                  Developed robust .NET REST APIs to automate seamless data synchronization between Casier App and Magento.
-                </li>
-              </ul>
-            </div>
+                    <div className="cv-item">
+                      <div className="cv-item-header">
+                        <span className="cv-item-title">
+                          Fullstack Developer — PT Akselerasi Teknologi Investama
+                        </span>
+                        <span className="cv-item-date">Jun 2021 – Apr 2022</span>
+                      </div>
+                      <ul className="cv-bullets">
+                        <li>
+                          Built and deployed the Electronic Management Penyidik system using React.js and TypeScript.
+                        </li>
+                        <li>
+                          Developed robust .NET REST APIs to automate seamless data synchronization between Casier App and Magento.
+                        </li>
+                      </ul>
+                    </div>
 
-            <div className="cv-item">
-              <div className="cv-item-header">
-                <span className="cv-item-title">Fullstack Developer — PT Pro Int Dinamika</span>
-                <span className="cv-item-date">Sep 2020 – May 2021</span>
-              </div>
-              <ul className="cv-bullets">
-                <li>Built and maintained core HRIS modules using .NET backends and React frontends.</li>
-                <li>Implemented new HR features based on user and business requirements.</li>
-              </ul>
-            </div>
-          </div>
+                    <div className="cv-item">
+                      <div className="cv-item-header">
+                        <span className="cv-item-title">Fullstack Developer — PT Pro Int Dinamika</span>
+                        <span className="cv-item-date">Sep 2020 – May 2021</span>
+                      </div>
+                      <ul className="cv-bullets">
+                        <li>Built and maintained core HRIS modules using .NET backends and React frontends.</li>
+                        <li>Implemented new HR features based on user and business requirements.</li>
+                      </ul>
+                    </div>
+                  </div>
 
-          {/* CV Section 3: Technical Skills */}
-          <div className="cv-body-section">
-            <div className="cv-section-title">Skills &amp; Tech Stack</div>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px", fontSize: 13, color: "#b7b9ab" }}>
-              <div>
-                <strong style={{ color: "var(--ink)", display: "block", marginBottom: 3 }}>Frontend:</strong>
-                React.js, Next.js, Vue 3, Vite, TypeScript, JavaScript (ES6+), HTML5, CSS3
-              </div>
-              <div>
-                <strong style={{ color: "var(--ink)", display: "block", marginBottom: 3 }}>Styling &amp; State:</strong>
-                Tailwind CSS, MUI, Styled Components, Redux Toolkit, Zustand, Pinia, MapLibre GL JS
-              </div>
-              <div>
-                <strong style={{ color: "var(--ink)", display: "block", marginBottom: 3 }}>Data Fetching &amp; AI:</strong>
-                TanStack Query, Axios, REST API, RAG (pgvector), Tesseract.js OCR, SerpApi Gemini, Cursor, Prompt-driven workflows
-              </div>
-              <div>
-                <strong style={{ color: "var(--ink)", display: "block", marginBottom: 3 }}>Backend, Tools &amp; Practices:</strong>
-                Supabase (Auth, Postgres, Realtime, Storage), NestJS, Redis/BullMQ, PDF.js, Docker, Git, GitHub, GitLab, Vercel, CI/CD, Playwright, Agile/Scrum
-              </div>
-            </div>
-          </div>
+                  {/* CV Section 3: Technical Skills */}
+                  <div className="cv-body-section">
+                    <div className="cv-section-title">Skills &amp; Tech Stack</div>
+                    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px", fontSize: 13, color: "#b7b9ab" }}>
+                      <div>
+                        <strong style={{ color: "var(--ink)", display: "block", marginBottom: 3 }}>Frontend:</strong>
+                        React.js, Next.js, Vue 3, Vite, TypeScript, JavaScript (ES6+), HTML5, CSS3
+                      </div>
+                      <div>
+                        <strong style={{ color: "var(--ink)", display: "block", marginBottom: 3 }}>Styling &amp; State:</strong>
+                        Tailwind CSS, MUI, Styled Components, Redux Toolkit, Zustand, Pinia, MapLibre GL JS
+                      </div>
+                      <div>
+                        <strong style={{ color: "var(--ink)", display: "block", marginBottom: 3 }}>Data Fetching &amp; AI:</strong>
+                        TanStack Query, Axios, REST API, RAG (pgvector), Tesseract.js OCR, SerpApi Gemini, Cursor, Prompt-driven workflows
+                      </div>
+                      <div>
+                        <strong style={{ color: "var(--ink)", display: "block", marginBottom: 3 }}>Backend, Tools &amp; Practices:</strong>
+                        Supabase (Auth, Postgres, Realtime, Storage), NestJS, Redis/BullMQ, PDF.js, Docker, Git, GitHub, GitLab, Vercel, CI/CD, Playwright, Agile/Scrum
+                      </div>
+                    </div>
+                  </div>
 
-          {/* CV Section 4: Education & Certifications */}
-          <div className="cv-body-section" style={{ marginBottom: 0 }}>
-            <div className="cv-section-title">Education &amp; Certifications</div>
-            <div className="cv-item">
-              <div className="cv-item-header">
-                <span className="cv-item-title">Universitas Jenderal Soedirman</span>
-                <span className="cv-item-date">2015 – 2019</span>
-              </div>
-              <div className="cv-item-sub">International Business (GPA 3.3)</div>
-            </div>
-            <div className="cv-item">
-              <div className="cv-item-header">
-                <span className="cv-item-title">Purwadhika Digital Technology School</span>
-                <span className="cv-item-date">Completed</span>
-              </div>
-              <div className="cv-item-sub">Web &amp; Mobile Development Bootcamp</div>
-            </div>
-            <div className="cv-item">
-              <div className="cv-item-header">
-                <span className="cv-item-title">Frontend Development Libraries</span>
-                <span className="cv-item-date">Issued Nov 2026</span>
-              </div>
-              <div className="cv-item-sub">freeCodeCamp · Credential ID: dhimasf-dev-felv9</div>
-            </div>
-            <div className="cv-item">
-              <div className="cv-item-header">
-                <span className="cv-item-title">Claude Academy: Building effective human-agent teams (beta)</span>
-                <span className="cv-item-date">Issued Nov 2026</span>
-              </div>
-              <div className="cv-item-sub">Anthropic · Credential ID: e3e0318ded522064bc0cf2301cc26810</div>
-            </div>
-            <div className="cv-item" style={{ marginBottom: 0 }}>
-              <div className="cv-item-header">
-                <span className="cv-item-title">Legacy Responsive Web Design V8</span>
-                <span className="cv-item-date">Issued Jan 2025</span>
-              </div>
-              <div className="cv-item-sub">freeCodeCamp · Credential ID: dhimasf-dev-rwd</div>
-            </div>
-          </div>
+                  {/* CV Section 4: Education & Certifications */}
+                  <div className="cv-body-section" style={{ marginBottom: 0 }}>
+                    <div className="cv-section-title">Education &amp; Certifications</div>
+                    <div className="cv-item">
+                      <div className="cv-item-header">
+                        <span className="cv-item-title">Universitas Jenderal Soedirman</span>
+                        <span className="cv-item-date">2015 – 2019</span>
+                      </div>
+                      <div className="cv-item-sub">International Business (GPA 3.3)</div>
+                    </div>
+                    <div className="cv-item">
+                      <div className="cv-item-header">
+                        <span className="cv-item-title">Purwadhika Digital Technology School</span>
+                        <span className="cv-item-date">Completed</span>
+                      </div>
+                      <div className="cv-item-sub">Web &amp; Mobile Development Bootcamp</div>
+                    </div>
+                    <div className="cv-item">
+                      <div className="cv-item-header">
+                        <span className="cv-item-title">Frontend Development Libraries</span>
+                        <span className="cv-item-date">Issued Nov 2026</span>
+                      </div>
+                      <div className="cv-item-sub">freeCodeCamp · Credential ID: dhimasf-dev-felv9</div>
+                    </div>
+                    <div className="cv-item">
+                      <div className="cv-item-header">
+                        <span className="cv-item-title">Claude Academy: Building effective human-agent teams (beta)</span>
+                        <span className="cv-item-date">Issued Nov 2026</span>
+                      </div>
+                      <div className="cv-item-sub">Anthropic · Credential ID: e3e0318ded522064bc0cf2301cc26810</div>
+                    </div>
+                    <div className="cv-item" style={{ marginBottom: 0 }}>
+                      <div className="cv-item-header">
+                        <span className="cv-item-title">Legacy Responsive Web Design V8</span>
+                        <span className="cv-item-date">Issued Jan 2025</span>
+                      </div>
+                      <div className="cv-item-sub">freeCodeCamp · Credential ID: dhimasf-dev-rwd</div>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </div>
