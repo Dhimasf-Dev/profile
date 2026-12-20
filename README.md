@@ -1,6 +1,6 @@
-# Alex Morgan Portfolio
+# Dhimas — Portfolio
 
-A personal portfolio built with Next.js App Router and TypeScript.
+Personal portfolio built with Next.js App Router and TypeScript.
 
 ## Run locally
 

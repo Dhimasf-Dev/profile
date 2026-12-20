@@ -1131,7 +1131,7 @@ export default function Home() {
               <a href="#top" style={{ color: "var(--accent)" }}>BACK TO TOP ↑</a>
               <span>INDONESIA · OPEN TO REMOTE</span>
             </footer>
-          </div>
+          </div>›
         </section>
         {/* Scroll HUD Floating Indicator */}
         <div className="scroll-hud">
@@ -1334,7 +1334,7 @@ export default function Home() {
                         <span className="cv-item-title">
                           Frontend Developer — PT Creative Mobile Adventure (Boost)
                         </span>
-                        <span className="cv-item-date">May 2026 – Present</span>
+                        <span className="cv-item-date">Feb 2026 – Present</span>
                       </div>
                       <ul className="cv-bullets">
                         <li>
